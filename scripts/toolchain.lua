@@ -154,6 +154,11 @@ function toolchain(_buildDir, _libDir)
 		description = "Use AVX extension.",
 	}
 
+	newoption {
+		trigger     = "cpp-standard",
+		description = "CppStandard.",
+	}
+
 	-- Avoid error when invoking genie --help.
 	if (_ACTION == nil) then return false end
 
@@ -196,7 +201,7 @@ function toolchain(_buildDir, _libDir)
 	end
 
 	flags {
-		"Cpp14",
+		_OPTIONS["cpp-standard"],
 		"ExtraWarnings",
 		"FloatFast",
 	}
