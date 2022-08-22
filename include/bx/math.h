@@ -9,6 +9,13 @@
 #include "bx.h"
 #include "uint32_t.h"
 
+#if __has_include(<Eigen/Dense>)
+#include <Eigen/Dense>
+#endif
+#if __has_include(<opencv2/core/types.hpp>)
+#include <opencv2/core/types.hpp>
+#endif
+
 namespace bx
 {
 	constexpr float kPi         = 3.1415926535897932384626433832795f;
@@ -88,6 +95,17 @@ namespace bx
 
 		///
 		constexpr Vec3(float _x, float _y, float _z);
+
+#if __has_include(<Eigen/Dense>)
+                template <typename Scalar>
+                Vec3(const Eigen::Vector3<Scalar>& val) { x = val.x();  y = val.y();  z = val.z(); }
+                template <typename Scalar>
+                Vec3(const Eigen::Vector2<Scalar>& val) { x = val.x();  y = val.y();  z = 0; }
+#endif
+#if __has_include(<opencv2/core/types.hpp>)
+                template <typename T>
+                Vec3(const cv::Point_<T> & val) { x = val.x;  y = val.y;  z = 0; }
+#endif
 
 		float x, y, z;
 	};
