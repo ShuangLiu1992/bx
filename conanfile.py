@@ -29,7 +29,7 @@ class BXCConan(ConanFile):
         cmake.configure()
         cmake.build()
         cmake.install()
-        src_folder = os.path.join(self.folders.base_build, "bx", "include")
+        src_folder = os.path.join(self.folders.base_source, "include")
         inc_folder = os.path.join(self.package_folder, "include")
         conan.tools.files.copy(self, "*.h", src_folder, inc_folder)
         conan.tools.files.copy(self, "*.inl", src_folder, inc_folder)
