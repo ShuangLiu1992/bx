@@ -444,21 +444,6 @@
 #	define BX_ARCH_NAME "64-bit"
 #endif // BX_ARCH_
 
-#if defined(__cplusplus)
-#	if   __cplusplus < BX_LANGUAGE_CPP17
-#		error "C++17 standard support is required to build."
-#	elif __cplusplus < BX_LANGUAGE_CPP20
-#		define BX_CPP_NAME "C++17"
-#	elif __cplusplus < BX_LANGUAGE_CPP23
-#		define BX_CPP_NAME "C++20"
-#	else
-// See: https://gist.github.com/bkaradzic/2e39896bc7d8c34e042b#orthodox-c
-#		define BX_CPP_NAME "C++WayTooModern"
-#	endif // BX_CPP_NAME
-#else
-#	define BX_CPP_NAME "C++Unknown"
-#endif // defined(__cplusplus)
-
 #if BX_PLATFORM_OSX && BX_PLATFORM_OSX < 130000
 //#error "Minimum supported macOS version is 13.00.\n"
 #elif BX_PLATFORM_IOS && BX_PLATFORM_IOS < 160000
